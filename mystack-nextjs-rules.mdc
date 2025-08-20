@@ -1,0 +1,35 @@
+---
+description: My NextJS Stack Project Rules
+globs: *
+alwaysApply: true
+---
+
+# My NextJS Stack Project Rules
+
+- Always re-use code. Like for API calls, components, wrappers, and TailwindCSS component styles while using clsx cn for logical classing and appending variants of reusable core blocks. Types should be in types file. Api should be shared interfaces with a client implementation (which calls the backend async) and backend `db/index.ts` which has both InMemory and Db implementations.
+- This rule provides standards for frontend components:
+When working in components directory:
+Always use Tailwind for styling
+Use Framer Motion for animations
+Follow component naming conventions
+
+- This rule enforces validation for API endpoints:
+In API directory:
+Use zod for all validation from client, drizzle for db ORM
+Define return types with zod schemas
+Export types generated from schemas
+
+# Packages
+- Nextjs 15+
+- React 19+
+- Typescript 5+
+- Tailwind 4+
+- shadcn/ui `npx shadcn@latest init`
+- FramerMotion / GSAP
+- more as needed
+
+- Auth.js (NextAuth)
+- PostgreSQL
+- Drizzle
+- Sanity
+- 

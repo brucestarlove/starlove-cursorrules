@@ -1,0 +1,7 @@
+---
+description: React 19 best practices
+globs: **/*.tsx, **/*.jsx, components/**/*
+alwaysApply: false
+---
+
+Remember to use useMemo where appropriate, and otherwise making good use of React best practices.
