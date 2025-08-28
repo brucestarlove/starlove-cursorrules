@@ -1,0 +1,146 @@
+# ==========================================
+# Next.js 15 SEO Rules
+# Use inside page.tsx / layout.tsx with App Router
+# ==========================================
+
+# -------------------------
+# 1. Metadata Definitions
+# -------------------------
+- rule: USE_STATIC_METADATA
+  description: |
+    Always define a `metadata` object in `page.tsx` or `layout.tsx`
+    when the page has fixed content (static title + description).
+  example: |
+    export const metadata = {
+      title: "Home",
+      description: "Welcome to my website."
+    }
+
+- rule: USE_GENERATE_METADATA
+  description: |
+    Always define `export async function generateMetadata()` for pages
+    with dynamic content (like blog posts or product pages).
+    Return an object with title and description based on fetched data.
+  example: |
+    export async function generateMetadata({ params }) {
+      const post = await getPost(params.slug)
+      return {
+        title: post.title,
+        description: post.excerpt
+      }
+    }
+
+# -------------------------
+# 2. Title Handling
+# -------------------------
+- rule: USE_TITLE_TEMPLATE
+  description: |
+    Use `metadata.title.template` to apply a consistent format
+    (e.g., "%s | MySite") across all pages.
+  example: |
+    export const metadata = {
+      title: {
+        default: "MySite",
+        template: "%s | MySite"
+      }
+    }
+
+- rule: USE_TITLE_ABSOLUTE
+  description: |
+    When a page needs a unique title that ignores the template,
+    set `title.absolute`.
+  example: |
+    export const metadata = {
+      title: {
+        absolute: "Landing Page"
+      }
+    }
+
+# -------------------------
+# 3. Social Metadata
+# -------------------------
+- rule: ADD_OPEN_GRAPH
+  description: |
+    Always define `openGraph` metadata for rich previews on social media.
+    Include title, description, url, siteName, images, locale, type.
+  example: |
+    export const metadata = {
+      openGraph: {
+        title: "Post Title",
+        description: "Post description",
+        url: "https://example.com/post",
+        siteName: "MySite",
+        images: [{ url: "https://example.com/og.png" }],
+        locale: "en_US",
+        type: "article"
+      }
+    }
+
+- rule: ADD_TWITTER_META
+  description: |
+    Always define `twitter` metadata.
+    Include card, title, description, and images.
+  example: |
+    export const metadata = {
+      twitter: {
+        card: "summary_large_image",
+        title: "Post Title",
+        description: "Post description",
+        images: ["https://example.com/twitter.png"]
+      }
+    }
+
+# -------------------------
+# 4. SEO Content Quality
+# -------------------------
+- rule: LIMIT_TITLE_LENGTH
+  description: |
+    Ensure titles are ≤ 60 characters for search engine visibility.
+    If longer, truncate intelligently (avoid cutting words).
+    
+- rule: QUALITY_DESCRIPTION
+  description: |
+    Ensure meta descriptions are action-oriented, natural, and keyword-rich.
+    Target length: 150–160 characters.
+
+- rule: VALIDATE_SOCIAL_TAGS
+  description: |
+    After implementing, test using:
+    - Facebook Sharing Debugger
+    - Twitter Card Validator
+
+# -------------------------
+# 5. Monitoring
+# -------------------------
+- rule: USE_SEO_MONITORING_TOOLS
+  description: |
+    Always check SEO performance with:
+    - Google Search Console
+    - Lighthouse (SEO tab)
+
+# -------------------------
+# 6. Integration Notes
+# -------------------------
+- rule: USE_BUILT_IN_METADATA_API
+  description: |
+    Do not install extra SEO libraries unless strictly necessary.
+    Use Next.js 15 built-in Metadata API for all pages.
+
+
+
+# -------------------------
+# Best Practices
+# -------------------------
+To maximize the benefits of Meta Data in Next.js 15, follow these best practices:
+
+Keep Titles Concise: Limit titles to 60 characters to ensure full visibility in search results.
+
+Write Compelling Descriptions: Use action-oriented language and include keywords naturally.
+
+Use Dynamic Meta Data: Leverage generateMetadata for dynamic content like blogs or product pages.
+
+Validate Social Tags: Test your Open Graph and Twitter Card tags using tools like the Facebook Sharing Debugger and Twitter Card Validator.
+
+Template Titles: Use consistent title templates for better branding and SEO, but override them when necessary with absolute titles.
+
+Monitor SEO Performance: Use tools like Google Search Console and Lighthouse to analyze and improve your Meta Data effectiveness.
